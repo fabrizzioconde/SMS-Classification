@@ -874,6 +874,55 @@ Desbal.\ + SMOTE (F1) & 2 & 200 & 800 & $k$-fold estrat.\ $k=10$ & SMOTE-NC & F1
 \end{table}
 \renewcommand{\arraystretch}{1.3}
 
+\novo{A Tabela~\ref{tab:params_pipeline} detalha os parâmetros do \textit{pipeline} SMS organizados por etapa de execução, no formato equivalente ao utilizado por \citeonline{Oliveira2015}, permitindo comparação direta entre os cenários deste trabalho (Bases~1 e~2) e a Simulação~6 de \citeonline{Oliveira2015}.}
+
+\begin{table}[H]
+\centering
+\caption{\novo{Parâmetros do SMS por etapa do \textit{pipeline}: Cenários~1--10 (Bases~1 e~2) e Simulação~6 de \citeonline{Oliveira2015}.}}
+\label{tab:params_pipeline}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{L{2.5cm}|C{1.2cm}|L{4.3cm}|C{2.5cm}|C{2.5cm}}
+\hline
+\textbf{Etapa} & \textbf{Modelo} & \textbf{Parâmetro} &
+\textbf{Valores} \newline \textbf{Cenários 1--10} &
+\textbf{Valores} \newline \textbf{Simulação~6} \\
+\hline
+\multirow{3}{*}{\parbox{2.3cm}{\centering Relevância}}
+  & \multirow{3}{*}{\parbox{1.1cm}{\centering\textit{RF}}}
+  & Semente aleatória da RF & 1 & Varia de 1 a 10 \\
+ & & \textit{ntree}          & 4.000 & 4.000 \\
+ & & \textit{mtry}           & 100   & 100   \\
+\hline
+\multirow{2}{*}{\parbox{2.3cm}{\centering Corte}}
+  & \multirow{2}{*}{\parbox{1.1cm}{\centering\textit{SVM}}}
+  & \textit{percentual\_snps} & \textbf{0,95} & \textbf{0,95} \\
+ & & \textit{passo}            & 10 & 10 \\
+\hline
+\multirow{7}{*}{\parbox{2.3cm}{\centering Corte e\\Refinamento}}
+  & \multirow{7}{*}{\parbox{1.1cm}{\centering\textit{SVM}}}
+  & Semente da val.\ cruzada & 123 & exec $\times$ 1000 $+$ \textit{kernel} $\times$ 100 \\
+ & & \textit{folds}           & 10  & 10 \\
+ & & $C$                      & 1   & 1  \\
+ & & \textit{kernel}          & Linear; Radial & Linear; Radial \\
+ & & $\gamma$ (Radial)        & 0,001; 0,01; 0,1 e 1 & 0,001; 0,01; 0,1 e 1 \\
+ & & Métrica (corte e \textit{fitness}) & Varia (ver Tabela~\ref{tab:params}) & F1 Score (classe~0) \\
+ & & Balanceamento            & Varia (ver Tabela~\ref{tab:params}) & SMOTE-NC \\
+\hline
+\multirow{7}{*}{\parbox{2.3cm}{\centering Refinamento}}
+  & \multirow{7}{*}{\parbox{1.1cm}{\centering\textit{GA}}}
+  & \textit{run}             & 30  & 30  \\
+ & & \textit{maxiter}        & 10  & 10  \\
+ & & \textit{pcross}         & 0,8 & 0,8 \\
+ & & \textit{pmut}           & 0,1 & 0,1 \\
+ & & \textit{elitism}        & 5   & 5   \\
+ & & \textit{popsize}        & 100 & 100 \\
+ & & Semente do GA           & Varia de 1 a $N$ por \textit{kernel} & exec $\times$ 100 $+$ \textit{kernel} \\
+\hline
+\end{tabular}
+\end{table}
+\renewcommand{\arraystretch}{1.3}
+
 % =============================================================
 \section*{SMOTE-NC: Técnica de Balanceamento de Classes por Sobre-amostragem Sintética}
 \label{sec:smote}
