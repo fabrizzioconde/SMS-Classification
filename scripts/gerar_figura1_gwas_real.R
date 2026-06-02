@@ -2,6 +2,7 @@
 #  Figura 1 — Publicações GWAS Catalog (2006–2025)
 #  Barras: publicações ACUMULADAS (eixo esquerdo)
 #  Linha:  publicações ANUAIS     (eixo direito)
+#  Rótulos numéricos em cada ponto para facilitar a leitura
 # ==============================================================================
 
 library(ggplot2)
@@ -21,8 +22,12 @@ dados$acumulado <- cumsum(dados$anuais) + 10   # +10 dos 2 artigos de 2005
 # a linha (anuais) é escalonada para caber nesse mesmo eixo.
 escala <- max(dados$acumulado) / max(dados$anuais)
 
+# Formatar acumulado em notação portuguesa (ponto como separador de milhar)
+dados$label_acum  <- format(dados$acumulado, big.mark = ".", decimal.mark = ",",
+                             trim = TRUE, scientific = FALSE)
+
 # ------------------------------------------------------------------------------
-# 2. Gráfico combinado: barras (acumulado) + linha (anuais)
+# 2. Gráfico combinado: barras (acumulado) + linha (anuais) + rótulos
 # ------------------------------------------------------------------------------
 COR_BARRA <- "#1B5E20"   # verde-escuro  — acumulado (barras)
 COR_LINHA <- "#B71C1C"   # vermelho-escuro — anuais (linha)
@@ -33,16 +38,26 @@ p <- ggplot(dados, aes(x = factor(ano))) +
   geom_col(aes(y = acumulado), fill = COR_BARRA, alpha = 0.75,
            width = 0.70, colour = NA) +
 
+  # Rótulos ACUMULADOS — acima de cada barra (verde-escuro)
+  geom_text(aes(y = acumulado, label = label_acum),
+            vjust = -0.35, size = 1.85, colour = COR_BARRA,
+            fontface = "bold") +
+
   # Linha + pontos — publicações ANUAIS (eixo direito, escalonado)
   geom_line(aes(y = anuais * escala, group = 1),
             colour = COR_LINHA, linewidth = 1.0) +
   geom_point(aes(y = anuais * escala),
              colour = COR_LINHA, size = 2.0, shape = 19) +
 
-  # Eixo Y esquerdo: acumulado
+  # Rótulos ANUAIS — acima de cada ponto da linha (vermelho-escuro)
+  geom_text(aes(y = anuais * escala, label = anuais),
+            vjust = -0.7, size = 1.85, colour = COR_LINHA,
+            fontface = "bold") +
+
+  # Eixo Y esquerdo: acumulado  (expansão aumentada para caber rótulos)
   scale_y_continuous(
     name   = "Publicações acumuladas",
-    limits = c(0, max(dados$acumulado) * 1.08),
+    limits = c(0, max(dados$acumulado) * 1.13),
     breaks = seq(0, 8000, 1000),
     labels = function(x) format(x, big.mark = ".", decimal.mark = ",",
                                 scientific = FALSE),
@@ -91,7 +106,7 @@ print(p)
 # ------------------------------------------------------------------------------
 # 3. Exportar PDF
 # ------------------------------------------------------------------------------
-OUTPUT_FILE <- "d:/Dropbox/SMS - Classificação/Códigos em R/Códigos usados no TCC/TCC - Izabela/figura1_gwas_real.pdf"
+OUTPUT_FILE <- "d:/Dropbox/SMS - Classificação/Códigos em R/Códigos usados no TCC/TCC - Izabela/report/figures/figura1_gwas_real.pdf"
 
 ggsave(filename = OUTPUT_FILE, plot = p, device = "pdf",
        width = 17, height = 10, units = "cm")
