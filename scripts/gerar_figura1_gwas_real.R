@@ -38,26 +38,28 @@ p <- ggplot(dados, aes(x = factor(ano))) +
   geom_col(aes(y = acumulado), fill = COR_BARRA, alpha = 0.75,
            width = 0.70, colour = NA) +
 
-  # Rótulos ACUMULADOS — acima de cada barra (verde-escuro)
+  # Rótulos ACUMULADOS — verticais, acima de cada barra (verde-escuro)
   geom_text(aes(y = acumulado, label = label_acum),
-            vjust = -0.35, size = 1.85, colour = COR_BARRA,
-            fontface = "bold") +
+            angle = 90, hjust = -0.08, size = 2.8,
+            colour = COR_BARRA, fontface = "bold") +
 
   # Linha + pontos — publicações ANUAIS (eixo direito, escalonado)
   geom_line(aes(y = anuais * escala, group = 1),
             colour = COR_LINHA, linewidth = 1.0) +
   geom_point(aes(y = anuais * escala),
-             colour = COR_LINHA, size = 2.0, shape = 19) +
+             colour = COR_LINHA, size = 2.2, shape = 19) +
 
-  # Rótulos ANUAIS — acima de cada ponto da linha (vermelho-escuro)
-  geom_text(aes(y = anuais * escala, label = anuais),
-            vjust = -0.7, size = 1.85, colour = COR_LINHA,
-            fontface = "bold") +
+  # Rótulos ANUAIS — caixa com fundo branco acima de cada ponto (vermelho-escuro)
+  geom_label(aes(y = anuais * escala, label = anuais),
+             vjust = -0.25, size = 2.8, colour = COR_LINHA,
+             fill = "white", label.size = 0.25,
+             label.padding = unit(0.10, "lines"),
+             fontface = "bold") +
 
   # Eixo Y esquerdo: acumulado  (expansão aumentada para caber rótulos)
   scale_y_continuous(
     name   = "Publicações acumuladas",
-    limits = c(0, max(dados$acumulado) * 1.13),
+    limits = c(0, max(dados$acumulado) * 1.20),
     breaks = seq(0, 8000, 1000),
     labels = function(x) format(x, big.mark = ".", decimal.mark = ",",
                                 scientific = FALSE),
