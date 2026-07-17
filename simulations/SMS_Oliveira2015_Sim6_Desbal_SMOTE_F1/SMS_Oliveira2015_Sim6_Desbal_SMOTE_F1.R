@@ -482,9 +482,8 @@ for (i in seq_along(kernels_config)) {
       geom_line(aes(colour = Estatistica, linetype = Estatistica), linewidth = 1.2) +
       geom_point(size = 1.5) +
       scale_x_continuous(breaks = geracao) +
-      labs(title  = sprintf("GA – Evolução F1 | %s | Oliveira 2015 Sim6", nome),
-           x = "Geração", y = "F1 Score (fitness)") +
-      theme_bw()
+      labs(x = "Geração", y = "F1 Score (fitness)") +   # sem título: o rótulo da
+      theme_bw()                                        # figura fica na legenda LaTeX
   )
   dev.off()
 
@@ -541,6 +540,22 @@ write.csv(data.frame(SNP = snps_uniao,
 write.csv(data.frame(SNP = snps_intersec,
                      causal = snps_intersec %in% snps_causais_verdadeiros),
           file = "SNPs_intersecao_GA.csv", row.names = FALSE)
+
+# ==============================================================================
+#  PERSISTÊNCIA DOS OBJETOS DA EXECUÇÃO
+# ------------------------------------------------------------------------------
+#  Salva os objetos do GA (e demais resultados) para permitir regerar figuras e
+#  tabelas sem reexecutar todo o pipeline (~50 min). Os demais cenários já
+#  faziam isso; esta simulação era a única sem .RData, o que obrigava a uma
+#  reexecução completa para qualquer ajuste de formatação nos gráficos.
+#  O objeto é nomeado 'GA' para manter compatibilidade com os outros cenários
+#  e com o script padronizar_graficos_GA.R.
+# ==============================================================================
+GA <- GA_list
+save(GA, GA_list, RF, rank_RF, imp, corte, snps_selec_ref, snps_uniao,
+     snps_intersec, metricas_var, res_sim6, dados, snps_causais_verdadeiros,
+     file = "SMS_sim6_oliveira2015.RData")
+cat("\n[OK] Objetos salvos em SMS_sim6_oliveira2015.RData\n")
 
 t_total <- round((proc.time() - t_total_inicio)[["elapsed"]])
 cat("\n===== Tempos de Execução Detalhados (segundos) =====\n")
